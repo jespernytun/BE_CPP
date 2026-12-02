@@ -20,7 +20,7 @@ float NoiseSensor::getValue() {
     if (v > hi) hi = v;
     yield();
   }
-  sensor_value = 0.7*sensor_value + 0.3*sensor_value*(hi - lo);
+  sensor_value = 0.7*sensor_value + 0.3*(hi - lo);
   return sensor_value;
 }
 
@@ -41,6 +41,21 @@ void Speaker::setValue(bool pinValue) {
 }
 
 void Speaker::soundAlarm() {
+  setValue(1);
+  delay(200);
+  setValue(0);
+  delay(200);
+}
+
+void Led::setValue(bool pinValue) {
+    if (pinValue) {
+      digitalWrite(pin, 1);
+    } else {
+      digitalWrite(pin, 0);
+    }
+}
+
+void Led::blink() {
   setValue(1);
   delay(200);
   setValue(0);

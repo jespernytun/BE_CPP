@@ -20,6 +20,7 @@ class Application
     SHT31 sht31;
     Speaker speaker_alarm;
     NoiseSensor noise_sensor;
+    Led led_diode;
   public :
     /**
      * @fn Application();

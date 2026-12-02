@@ -10,7 +10,7 @@
 #include "Library.h"
 
 
-Application::Application() : speaker_alarm(13), noise_sensor(17)
+Application::Application() : speaker_alarm(13), noise_sensor(17), led_diode(12)
 {
   ;
 }
@@ -69,7 +69,7 @@ void Application::run(void)
   }
   
   lcd.setCursor(15, 1);
-  if (noise > 300) {
+  if (noise > 400) {
     alarm_on = true;
     lcd.print("N");
   } else {
@@ -78,6 +78,7 @@ void Application::run(void)
 
   if (alarm_on == true) {
     speaker_alarm.soundAlarm();
+    led_diode.blink();
   }
 
   delay(300);

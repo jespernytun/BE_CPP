@@ -82,4 +82,15 @@ public:
 }; // End of class Speaker
 
 
+class Led : public Actuator {
+public:
+  Led(int pin) : Actuator("Speaker", pin) {}
+  // Turns LED on
+  void setValue(bool pinValue) override;
+  void blink();
+
+}; // End of class Speaker
+
+
+
 #endif
