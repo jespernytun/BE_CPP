@@ -3,17 +3,24 @@
 #include "Library.h"
 #include <Arduino.h>
 // Library for the temperature and humidity sensors
-#define NOISE_INTERVAL 3
+#define NOISE_INTERVAL_MS 50
+
 #define LIGHT_MIN 0
 #define LIGHT_MAX 1023
+
 // Returns current noise level in dB
 float NoiseSensor::getValue() {
-  //int raw_value = 0;
-  //for (int i = 0; i < NOISE_INTERVAL; i++) {
-    //raw_value += analogRead(pin);
-  //}
-  //sensor_value = raw_value/NOISE_INTERVAL;
-  sensor_value = analogRead(pin);
+  int start = millis();
+  int lo = 1023;
+  int hi = 0;
+  
+  while (millis() - start < NOISE_INTERVAL_MS) {
+    int v = analogRead(pin);
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+    yield();
+  }
+  sensor_value = 0.7*sensor_value + 0.3*sensor_value*(hi - lo);
   return sensor_value;
 }
 
