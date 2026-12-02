@@ -57,7 +57,7 @@ void Led::setValue(bool pinValue) {
 
 void Led::blink() {
   setValue(1);
-  delay(200);
+  delay(10);
   setValue(0);
-  delay(200);
+  delay(100);
 }

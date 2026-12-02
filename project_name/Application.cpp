@@ -26,6 +26,7 @@ void Application::init(void)
   Wire.begin();
   lcd.begin(16, 2);
   sht31.begin();
+  led_diode.init();
 }
 
 
@@ -81,5 +82,5 @@ void Application::run(void)
     led_diode.blink();
   }
 
-  delay(300);
+  delay(200);
 }
