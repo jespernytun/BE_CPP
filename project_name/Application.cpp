@@ -46,6 +46,14 @@ void Application::run(void)
   lcd.print(hum, 1);
   lcd.print("%");
   lcd.setCursor(0, 1);
-  lcd.print("Noise:");
+  lcd.print("N:");
   lcd.print(noise, 0);
+  lcd.print("   ");
+
+  // Alarm logic
+  if (temp > 25) {
+    speaker_alarm.soundAlarm();
+  } end if;
+
+  delay(500);
 }

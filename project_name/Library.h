@@ -1,5 +1,5 @@
 // Library for our arduino project
-
+#include <Arduino.h>
 #ifndef LIBRARY_H_
 #define LIBRARY_H_
 
@@ -15,7 +15,7 @@ public:
   virtual ~Peripheral() {}
   // Tells us the type of peripheral we1re working with
   const String& getName() const { return name; }
-};
+}; // End of class Peripheral
 
 // Default sensor type
 class Sensor : public Peripheral {
@@ -34,7 +34,26 @@ public:
   // function used to read value from sensor
   virtual float getValue()=0;
 
-};
+}; // End of class Sensor
+
+class Actuator : public Peripheral {
+  protected:
+  int pin;
+  float output;
+
+public:
+
+  // Constructor for sensor type
+  Actuator(const String& name, int pin) : Peripheral(name) {
+    this->pin = pin;
+    pinMode(pin, OUTPUT);
+    output = 0;
+  }
+
+  // function used to set value to pin
+  virtual void setValue(bool output);
+
+}; // End of class Actuator
 
 // Temp and Humidity not needed because included in SHT31.h
 
@@ -44,7 +63,7 @@ public:
   // Returns a float representing noise level in dB
   float getValue() override;
   
-};
+}; // End of class NoiseSensor
 
 class LightSensor : public Sensor {
 public:
@@ -52,6 +71,16 @@ public:
   // Returns a float representing light
   float getValue() override;
   
-};
+}; // End of class LightSensor
+
+class Speaker : public Actuator {
+public:
+  Speaker(int pin) : Actuator("Speaker", pin) {}
+  // Turns speaker on
+  void setValue(bool pinValue) override;
+  void soundAlarm();
+
+}; // End of class Speaker
+
 
 #endif
