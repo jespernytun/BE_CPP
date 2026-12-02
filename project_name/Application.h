@@ -18,7 +18,7 @@ class Application
   private:
     rgb_lcd lcd;
     SHT31 sht31;
-    Speaker speaker_alarm(D7);
+    Speaker speaker_alarm;
   public :
     /**
      * @fn Application();

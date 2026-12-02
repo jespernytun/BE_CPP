@@ -10,7 +10,7 @@
 #include "Library.h"
 
 
-Application::Application()
+Application::Application() : speaker_alarm(13)
 {
   ;
 }
@@ -34,6 +34,7 @@ void Application::run(void)
   float temp = sht31.getTemperature();
   float hum = sht31.getHumidity();
   float noise = analogRead(A0);
+  bool alarm_on = false;
 
   // print temperature on left side of 1st row
   lcd.setCursor(0, 0);
@@ -51,9 +52,35 @@ void Application::run(void)
   lcd.print("   ");
 
   // Alarm logic
-  if (temp > 25) {
-    speaker_alarm.soundAlarm();
-  } end if;
+  lcd.setCursor(13, 1);
+  if (temp > 27) {
+    alarm_on = true;
+    lcd.print("T");
+  } else {
+    lcd.print(" ");
+  }
 
-  delay(500);
+  lcd.setCursor(14, 1);
+  if (hum > 60) {
+    alarm_on = true;
+    lcd.print("H");
+  } else {
+    lcd.print(" ");
+  }
+  
+  lcd.setCursor(15, 1);
+  if (noise > 300) {
+    alarm_on = true;
+    lcd.print("N");
+  } else {
+    lcd.print(" ");
+  }
+  lcd.setCursor(6, 1);
+  lcd.print("       ");
+  if (alarm_on == true) {
+    lcd.print("ALARM: ");
+    speaker_alarm.soundAlarm();
+  }
+
+  delay(300);
 }

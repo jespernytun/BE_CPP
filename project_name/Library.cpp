@@ -26,7 +26,11 @@ float LightSensor::getValue() {
 }
 
 void Speaker::setValue(bool pinValue) {
-    digitalWrite(pin, pinValue);
+    if (pinValue) {
+      tone(pin, 1000);  // 1kHz beep
+    } else {
+      noTone(pin);
+    }
 }
 
 void Speaker::soundAlarm() {

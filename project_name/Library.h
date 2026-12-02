@@ -46,12 +46,12 @@ public:
   // Constructor for sensor type
   Actuator(const String& name, int pin) : Peripheral(name) {
     this->pin = pin;
-    pinMode(pin, OUTPUT);
     output = 0;
   }
-
+  // initialization of pin
+  void init() { pinMode(pin, OUTPUT); }
   // function used to set value to pin
-  virtual void setValue(bool output);
+  virtual void setValue(bool output) = 0;
 
 }; // End of class Actuator
 
