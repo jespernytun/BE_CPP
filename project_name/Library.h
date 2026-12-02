@@ -30,7 +30,6 @@ public:
     this->pin = pin;
     sensor_value = 0;
   }
-
   // function used to read value from sensor
   virtual float getValue()=0;
 

@@ -19,6 +19,7 @@ class Application
     rgb_lcd lcd;
     SHT31 sht31;
     Speaker speaker_alarm;
+    NoiseSensor noise_sensor;
   public :
     /**
      * @fn Application();
